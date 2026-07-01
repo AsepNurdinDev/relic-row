@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belanja Semua Produk — RELIC & ROW</title>
+<meta name="description" content="Jelajahi seluruh katalog vintage Relic & Row, filter per kategori dan brand.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Oswald:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: { ink: "#1b1812", paper: "#f5f1e8", paper2: "#ece5d5", olive: "#5c6b47", rust: "#b2532b" },
+        fontFamily: { display: ["Oswald", "sans-serif"], brand: ["Archivo Black", "sans-serif"], body: ["Work Sans", "sans-serif"] },
+      },
+    },
+  };
+</script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="shop">
+
+<div id="site-header"></div>
+
+<section class="page-banner">
+  <div class="container">
+    <div class="crumb"><a href="index.html">Beranda</a> / <span>Belanja</span></div>
+    <h1>Semua Produk</h1>
+  </div>
+</section>
+
+<section class="section" style="padding-top:44px;">
+  <div class="container">
+
+    <div class="filter-bar">
+      <div class="chip-row" id="cat-chips"></div>
+      <select class="sort-select" id="sort-select">
+        <option value="terbaru">Urutkan: Terbaru</option>
+        <option value="termurah">Harga: Termurah</option>
+        <option value="termahal">Harga: Termahal</option>
+        <option value="az">Nama: A–Z</option>
+      </select>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3 mb-8">
+      <span class="font-display text-[11px] tracking-widest uppercase text-[#8a8570]">Brand:</span>
+      <div class="chip-row" id="brand-chips"></div>
+    </div>
+
+    <p id="result-count" class="font-display text-xs tracking-widest uppercase text-[#8a8570] mb-6"></p>
+
+    <div class="product-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6" id="shop-grid"></div>
+
+    <p id="empty-state" class="hidden text-center py-20 text-[#8a8570] font-display uppercase tracking-widest text-sm"></p>
+  </div>
+</section>
+
+<section class="newsletter">
+  <span class="tag-label" style="justify-content:center; display:flex;">Butuh Bantuan Memilih?</span>
+  <h2>Tanya Langsung ke Tim Kami</h2>
+  <p>Kirim nama produk atau kebutuhan gayamu lewat WhatsApp, kami bantu carikan yang paling pas.</p>
+  <a href="#" id="shop-wa-cta" class="btn btn-wa" style="margin:0 auto; width:fit-content;">Chat via WhatsApp</a>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/components.js"></script>
+<script src="assets/js/layout.js"></script>
+<script>
+  document.getElementById("shop-wa-cta").href = waLink();
+
+  const params = new URLSearchParams(window.location.search);
+  let activeCategory = params.get("kategori") || "semua";
+  let activeBrand = "semua";
+  let searchTerm = (params.get("cari") || "").toLowerCase().trim();
+  let sortBy = "terbaru";
+
+  const catChipsEl = document.getElementById("cat-chips");
+  const brandChipsEl = document.getElementById("brand-chips");
+  const gridEl = document.getElementById("shop-grid");
+  const countEl = document.getElementById("result-count");
+  const emptyEl = document.getElementById("empty-state");
+
+  function buildChips(container, values, active, onClick, allLabel) {
+    const all = [{ slug: "semua", label: allLabel }, ...values];
+    container.innerHTML = all
+      .map(v => `<span class="chip ${active === v.slug ? "active" : ""}" data-slug="${v.slug}">${v.label}</span>`)
+      .join("");
+    container.querySelectorAll(".chip").forEach(chip => {
+      chip.addEventListener("click", () => onClick(chip.dataset.slug));
+    });
+  }
+
+  function render() {
+    let items = PRODUCTS.slice();
+
+    if (activeCategory !== "semua") {
+      items = activeCategory === "sale"
+        ? items.filter(p => p.tag === "Sale" || p.oldPrice)
+        : items.filter(p => p.category === activeCategory);
+    }
+    if (activeBrand !== "semua") {
+      items = items.filter(p => p.brand === activeBrand);
+    }
+    if (searchTerm) {
+      items = items.filter(p => p.name.toLowerCase().includes(searchTerm));
+    }
+
+    if (sortBy === "termurah") items.sort((a, b) => a.price - b.price);
+    if (sortBy === "termahal") items.sort((a, b) => b.price - a.price);
+    if (sortBy === "az") items.sort((a, b) => a.name.localeCompare(b.name));
+
+    gridEl.innerHTML = items.map(productCardHTML).join("");
+    countEl.textContent = `Menampilkan ${items.length} dari ${PRODUCTS.length} produk`;
+
+    if (items.length === 0) {
+      emptyEl.textContent = "Tidak ada produk yang cocok. Coba ubah filter atau kata kunci pencarian.";
+      emptyEl.classList.remove("hidden");
+    } else {
+      emptyEl.classList.add("hidden");
+    }
+  }
+
+  function onCategoryClick(slug) {
+    activeCategory = slug;
+    buildChips(catChipsEl, CATEGORIES, activeCategory, onCategoryClick, "Semua Kategori");
+    render();
+  }
+  function onBrandClick(slug) {
+    activeBrand = slug;
+    buildChips(brandChipsEl, BRANDS.map(b => ({ slug: b, label: b })), activeBrand, onBrandClick, "Semua Brand");
+    render();
+  }
+  buildChips(catChipsEl, CATEGORIES, activeCategory, onCategoryClick, "Semua Kategori");
+  buildChips(brandChipsEl, BRANDS.map(b => ({ slug: b, label: b })), activeBrand, onBrandClick, "Semua Brand");
+
+  document.getElementById("sort-select").addEventListener("change", (e) => {
+    sortBy = e.target.value;
+    render();
+  });
+
+  render();
+</script>
+</body>
+</html>

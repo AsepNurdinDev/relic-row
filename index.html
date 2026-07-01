@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RELIC & ROW — Curated Vintage Clothing</title>
+<meta name="description" content="Vintage satu-of-a-kind yang dikurasi tangan. Pesan langsung lewat WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Oswald:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          ink: "#1b1812",
+          paper: "#f5f1e8",
+          paper2: "#ece5d5",
+          olive: "#5c6b47",
+          rust: "#b2532b",
+        },
+        fontFamily: {
+          display: ["Oswald", "sans-serif"],
+          brand: ["Archivo Black", "sans-serif"],
+          body: ["Work Sans", "sans-serif"],
+        },
+      },
+    },
+  };
+</script>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home">
+
+<div id="site-header"></div>
+
+<section class="hero">
+  <div class="hero-media">
+    <div class="img-slot" style="position:absolute; inset:0;">
+      <span class="slot-icon">&#9638;</span>
+      <span class="slot-label">Foto Hero — model / rak arsip vintage</span>
+      <span class="slot-file">assets/images/hero/hero-main.jpg</span>
+    </div>
+    <img src="assets/images/hero/hero-main.jpg" alt="Koleksi vintage Relic & Row" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;" loading="eager" onerror="this.remove();">
+    <div class="grain-label">Arsip 2026 — hasil kurasi tangan</div>
+  </div>
+  <div class="hero-copy">
+    <span class="hero-eyebrow">Untuk Kolektor, Pemimpi, dan Masa Depan</span>
+    <h1>Vintage Pilihan, <em>Bukan Massal.</em></h1>
+    <p>Setiap potong dicuci, disetrika, diukur, dan diperiksa satu per satu sebelum naik ke toko. Tidak ada dua yang sama persis — itulah intinya.</p>
+    <div class="btn-row">
+      <a href="shop.html" class="btn btn-solid">Lihat Koleksi Baru</a>
+      <a href="#kategori" class="btn btn-outline">Jelajahi Arsip</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="new">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="tag-label">Baru Naik Minggu Ini</span>
+        <h2>Koleksi Terbaru</h2>
+      </div>
+      <a href="shop.html" class="view-all">Lihat Semua →</a>
+    </div>
+    <div class="scroller" id="new-scroller"></div>
+  </div>
+</section>
+
+<section class="section" id="kategori" style="padding-top:0;">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="tag-label">Susun Rapi Berdasarkan</span>
+        <h2>Belanja per Kategori</h2>
+      </div>
+    </div>
+    <div class="cat-grid" id="cat-grid"></div>
+  </div>
+</section>
+
+<section class="section" id="brand" style="padding-top:0;">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="tag-label">Paling Dicari</span>
+        <h2>Belanja per Brand</h2>
+      </div>
+    </div>
+    <div class="tabs" id="brand-tabs"></div>
+    <div class="scroller" id="brand-scroller"></div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat"><b>18.000+</b><span>Barang direhoming</span></div>
+  <div class="stat"><b>800+</b><span>Ulasan bintang lima</span></div>
+  <div class="stat"><b>200</b><span>Unggahan baru / minggu</span></div>
+  <div class="stat"><b>21 Hari</b><span>Garansi retur</span></div>
+</section>
+
+<section class="story" id="cerita">
+  <div class="story-media">
+    <div class="img-slot" style="position:absolute; inset:0;">
+      <span class="slot-icon">&#9638;</span>
+      <span class="slot-label">Foto studio / proses kurasi</span>
+      <span class="slot-file">assets/images/about/studio-01.jpg</span>
+    </div>
+    <img src="assets/images/about/studio-01.jpg" alt="Studio Relic & Row" onerror="this.remove();">
+  </div>
+  <div class="story-copy">
+    <span class="tag-label">Dikurasi dengan Niat</span>
+    <h2>Dari Kamar Kos ke Studio Gudang</h2>
+    <p>Berawal dari proyek sampingan di sudut kamar, kini menjadi kerja penuh waktu yang beroperasi dari studio gudang kami sendiri.</p>
+    <p>Tujuan kami tidak berubah: mengurasi vintage satu-of-a-kind yang layak masuk rotasi lemarimu. Kami tidak bersaing soal harga dengan fast fashion — karena level kurasi di balik tiap potongan memang berbeda kelas.</p>
+    <a href="about.html" class="btn btn-outline" style="border-color:var(--paper); color:var(--paper); width:fit-content;">Baca Cerita Kami</a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="tag-label">Dari Rak ke Kamu</span>
+        <h2>Galeri Toko</h2>
+      </div>
+      <a href="about.html" class="view-all">Lihat Cerita Kami →</a>
+    </div>
+    <div class="gallery-grid" id="home-gallery"></div>
+  </div>
+</section>
+
+<section class="newsletter">
+  <span class="tag-label" style="justify-content:center; display:flex;">Jangan Sampai Ketinggalan</span>
+  <h2>Akses Duluan ke Drop Baru</h2>
+  <p>Daftar untuk info rilis koleksi baru, event sale, dan restock arsip favorit sebelum diumumkan ke publik.</p>
+  <form class="nl-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Terima kasih!';">
+    <input type="email" placeholder="Alamat email kamu" required>
+    <button type="submit">Daftar</button>
+  </form>
+</section>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/components.js"></script>
+<script src="assets/js/layout.js"></script>
+<script>
+  // New arrivals — produk bertag "Baru" diprioritaskan, lalu dipenuhi dari sisa katalog
+  const baru = PRODUCTS.filter(p => p.tag === "Baru");
+  const sisa = PRODUCTS.filter(p => p.tag !== "Baru");
+  const newArrivals = [...baru, ...sisa].slice(0, 10);
+  document.getElementById("new-scroller").innerHTML = newArrivals.map(productCardHTML).join("");
+
+  // Kategori
+  const catGrid = document.getElementById("cat-grid");
+  catGrid.innerHTML = CATEGORIES.map(c => `
+    <a href="shop.html?kategori=${c.slug}" class="cat-item"><span>${c.label}</span></a>
+  `).join("");
+
+  // Brand tabs
+  const tabsEl = document.getElementById("brand-tabs");
+  const brandScroller = document.getElementById("brand-scroller");
+  function renderBrand(name) {
+    const items = PRODUCTS.filter(p => p.brand === name).slice(0, 8);
+    brandScroller.innerHTML = items.map(productCardHTML).join("");
+  }
+  BRANDS.forEach((name, i) => {
+    const btn = document.createElement("div");
+    btn.className = "tab-btn" + (i === 0 ? " active" : "");
+    btn.textContent = name;
+    btn.onclick = () => {
+      document.querySelectorAll("#brand-tabs .tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderBrand(name);
+    };
+    tabsEl.appendChild(btn);
+  });
+  renderBrand(BRANDS[0]);
+
+  // Galeri foto toko (instagram-style) — tambahan agar lebih banyak foto sesuai request klien
+  const galleryFiles = Array.from({ length: 12 }, (_, i) => `assets/images/gallery/toko-${String(i + 1).padStart(2, "0")}.jpg`);
+  document.getElementById("home-gallery").innerHTML = galleryFiles
+    .map(src => `<div class="gallery-item">${imgTag(src, "Foto toko Relic & Row")}</div>`)
+    .join("");
+</script>
+</body>
+</html>
